@@ -4,15 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18181b" />
   <title>Hirwa Rene - Développeur Web & Mobile</title>
   <meta name="description"
-    content="Découvrez Hirwa Rene, développeur fullstack basé en Afrique, spécialisé en React, React Native, AdonisJS et Tailwind CSS. Création de sites modernes, rapides et responsives pour tous." />
+    content="Portfolio de Hirwa René, développeur web et mobile fullstack basé à Lubumbashi, en RDC. React, React Native, AdonisJS et Tailwind CSS. Éducation web3 avec Coinlect." />
   <meta name="keywords"
-    content="Hirwa Rene, développeur web, développeur mobile, React, Tailwind, React Native, AdonisJS, site vitrine, portfolio développeur, Afrique, RDC, fullstack" />
+    content="Hirwa Rene, Hirwa René, développeur web, développeur mobile, React, Tailwind, React Native, AdonisJS, site vitrine, portfolio développeur, Lubumbashi, RDC, fullstack" />
   <meta name="author" content="Hirwa Rene" />
   <meta name="robots" content="index, follow" />
   <meta name="language" content="fr" />
   <meta http-equiv="Content-Language" content="fr,en" />
+  <link rel="canonical" href="https://hirwarene.xyz/" />
 
   <!-- SEO géographique -->
   <meta name="geo.region" content="CD-HK" />
@@ -23,33 +25,36 @@
   <!-- Open Graph (Facebook, LinkedIn, etc.) -->
   <meta property="og:title" content="Hirwa Rene - Développeur Web & Mobile" />
   <meta property="og:description"
-    content="Portfolio de Hirwa Rene, développeur fullstack basé en Afrique. Spécialiste React, AdonisJS, Tailwind. Sites performants et accessibles partout." />
+    content="Portfolio de Hirwa René, développeur fullstack basé à Lubumbashi. React, AdonisJS, Tailwind. Éducation web3 avec Coinlect." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hirwarene.dev/" />
-  <meta property="og:image" content="https://hirwarene.dev/images/preview.jpg" />
+  <meta property="og:url" content="https://hirwarene.xyz/" />
+  <meta property="og:site_name" content="Hirwa Rene" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image"
+    content="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1756494984/img_yygp5k.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Portrait de Hirwa René" />
 
-  <!-- l'apercus Twitter -->
+  <!-- Aperçu Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Hirwa Rene - Développeur Web & Mobile" />
   <meta name="twitter:description"
-    content="Portfolio de Hirwa Rene, développeur web & mobile fullstack (React, AdonisJS). Basé en Afrique, disponible pour des missions internationales." />
-  <meta name="twitter:image" content="https://tshims.dev/images/preview.jpg" />
-  <meta name="twitter:creator" content="@hirwarene_dev" />
+    content="Portfolio de Hirwa René, développeur web & mobile fullstack (React, AdonisJS). Basé à Lubumbashi, disponible pour des missions internationales." />
+  <meta name="twitter:image"
+    content="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_1200,h_630,c_fill/v1756494984/img_yygp5k.png" />
+  <meta name="twitter:image:alt" content="Portrait de Hirwa René" />
+  <meta name="twitter:creator" content="@0Xhkrene" />
 
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
-  <link rel="stylesheet" href="index.css" />
-  <script src="script.js" defer></script>
-
-  <!-- ma font orbitron de malade  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
 
-
-  <link rel="stylesheet" href="https://cdn.tailwindcss.com" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -64,162 +69,367 @@
     }
   </script>
 
+  <!-- Applique la langue stockée le plus tôt possible (le HTML statique est en FR). -->
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem('portfolio-lang');
+        if (lang === 'en' || lang === 'fr') {
+          document.documentElement.lang = lang;
+          document.documentElement.setAttribute('data-lang', lang);
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Applique le thème stocké (ou la préférence système) avant le premier rendu. -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('portfolio-theme');
+        var theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.classList.toggle('light', theme === 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f4f5' : '#18181b');
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="index.css" />
+  <script src="script.js" defer></script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Hirwa René",
+      "jobTitle": "Développeur Web & Mobile Fullstack",
+      "url": "https://hirwarene.xyz/",
+      "sameAs": [
+        "https://github.com/hkrene",
+        "https://www.linkedin.com/in/hkrene",
+        "https://x.com/0Xhkrene",
+        "https://t.me/hkrene"
+      ]
+    }
+  </script>
 </head>
 
 
-<body class="bg-zinc-900 text-zinc-500 text-sm relative font-jura">
-  <div id="digital-noise" class="fixed inset-0 pointer-events-none z-50"></div>
-  <canvas id="particles-bg" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
-  <div class="bg-zinc-900 fixed inset-0 z-40 h-4 ">
+<body class="bg-zinc-900 text-zinc-400 text-base relative font-jura overflow-x-hidden">
+  <div id="digital-noise" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+  <canvas id="particles-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+  <div class="top-strip fixed inset-x-0 top-0 h-2 bg-zinc-900 z-20 pointer-events-none" aria-hidden="true"></div>
 
-  </div>
-  <header class="fixed top-0 left-1/2 transform -translate-x-1/2 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] md:w-full md:max-w-6xl lg:max-w-7xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-200 dark:border-zinc-700 mt-2 sm:mt-4 md:mt-6 lg:mt-8 z-50">
-    <span class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 text-gray-400 text-lg">+</span>
-    <span class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 text-gray-400 text-lg">+</span>
-    <span class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-gray-400 text-lg">+</span>
-    <span class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-gray-400 text-lg">+</span>
+  <header
+    class="fixed top-0 left-1/2 -translate-x-1/2 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-700 mt-2 sm:mt-4 z-50">
+    <span class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 text-zinc-400 text-lg select-none" aria-hidden="true">+</span>
+    <span class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 text-zinc-400 text-lg select-none" aria-hidden="true">+</span>
+    <span class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-zinc-400 text-lg select-none" aria-hidden="true">+</span>
+    <span class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 text-zinc-400 text-lg select-none" aria-hidden="true">+</span>
+
     <div class="relative w-full">
+      <div
+        class="theme-grid-overlay absolute inset-0 bg-[linear-gradient(#3f3f46_1px,transparent_1px),linear-gradient(90deg,#3f3f46_1px,transparent_1px)] [background-size:3px_3px] opacity-10 pointer-events-none"
+        aria-hidden="true"></div>
 
-      <div class="mx-auto flex items-center justify-between py-2 px-4 md:py md:px lg:py lg:px">
-        <div
-          class="absolute inset-0 z-[-1] bg-[linear-gradient(#3f3f46_1px,transparent_1px),linear-gradient(90deg,#3f3f46_1px,transparent_1px)] [background-size:3px_3px] opacity-10">
-        </div>
-        <a href="/" class="flex items-center ">
-          <span class="font-orbitron font-medium text-sm sm:text-md text-zinc-800 dark:text-zinc-400">Hirwa Rene</span>
+      <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-2">
+        <a href="#home" class="flex min-h-11 shrink-0 items-center" aria-label="Hirwa Rene — Accueil">
+          <span class="font-orbitron font-medium text-sm sm:text-base text-zinc-200">Hirwa Rene</span>
         </a>
-        <nav class="hidden md:flex space-x-6 font-jura">
-          <a href="#home" class="hover:text-amber-500" data-i18n="navHome">Home</a>
-          <a href="#about" class="hover:text-sky-500" data-i18n="navAbout">About</a>
-          <a href="#services" class="hover:text-emerald-500" data-i18n="navServices">Services</a>
-          <a href="#contact" class="hover:text-fuchsia-500" data-i18n="navContact">Contact</a>
+
+        <nav class="hidden md:flex items-center gap-2 lg:gap-4 xl:gap-6 font-jura text-xs lg:text-sm" aria-label="Navigation principale">
+          <a href="#home" class="inline-flex min-h-11 items-center px-1 hover:text-amber-500 transition-colors" data-i18n="navHome">Accueil</a>
+          <a href="#about" class="inline-flex min-h-11 items-center px-1 hover:text-sky-500 transition-colors" data-i18n="navAbout">À propos</a>
+          <a href="#impact" class="inline-flex min-h-11 items-center px-1 hover:text-fuchsia-500 transition-colors" data-i18n="navImpact">Impact</a>
+          <a href="#experience" class="inline-flex min-h-11 items-center px-1 hover:text-sky-400 transition-colors" data-i18n="navExperience">Expérience</a>
+          <a href="#skills" class="inline-flex min-h-11 items-center px-1 hover:text-sky-500 transition-colors" data-i18n="navSkills">Compétences</a>
+          <a href="#projects" class="inline-flex min-h-11 items-center px-1 hover:text-fuchsia-500 transition-colors" data-i18n="navProjects">Projets</a>
+          <a href="#services" class="hidden lg:inline-flex min-h-11 items-center px-1 hover:text-emerald-500 transition-colors" data-i18n="navServices">Services</a>
+          <a href="#contact" class="hidden lg:inline-flex min-h-11 items-center px-1 hover:text-fuchsia-500 transition-colors" data-i18n="navContact">Contact</a>
         </nav>
-        <div class="flex items-center space-x-2 sm:space-x-4">
-          <div class="hidden sm:flex items-center bg-black/50 border border-zinc-800 rounded-full py-1 px-2 h-8 w-auto space-x-1 font-jura text-sm">
-            <button type="button" data-lang-toggle data-lang-value="en" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="English">EN</button>
-            <span class="text-zinc-600">|</span>
-            <button type="button" data-lang-toggle data-lang-value="fr" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="Français">FR</button>
+
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
+          <button type="button" data-theme-toggle
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors"
+            aria-label="Activer le thème clair" aria-pressed="false">
+            <i class="bi bi-sun text-lg theme-icon theme-icon-sun" aria-hidden="true"></i>
+            <i class="bi bi-moon text-lg theme-icon theme-icon-moon" aria-hidden="true"></i>
+          </button>
+
+          <div class="hidden sm:flex items-center bg-black/50 border border-zinc-800 rounded-full px-1 font-jura text-sm">
+            <button type="button" data-lang-toggle data-lang-value="en"
+              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
+              aria-label="English" aria-pressed="false">EN</button>
+            <span class="text-zinc-600" aria-hidden="true">|</span>
+            <button type="button" data-lang-toggle data-lang-value="fr"
+              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
+              aria-label="Français" aria-pressed="true">FR</button>
           </div>
-          <a href="https://github.com/hkrene" class="hidden sm:block">
-            <div class="bg-black/50 border border-zinc-800 rounded-full p-1 h-8 w-8 flex items-center justify-center">
-              <i class="bi bi bi-github text-xl text-indigo-600 dark:text-zinc-400"></i>
-            </div>
+
+          <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
+            class="hidden lg:flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800 hover:border-zinc-600 transition-colors"
+            aria-label="GitHub — Hirwa Rene">
+            <i class="bi bi-github text-xl text-zinc-300" aria-hidden="true"></i>
           </a>
 
-
+          <button id="menu-toggle" type="button"
+            class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded hover:bg-zinc-800 transition-colors"
+            aria-label="Ouvrir le menu" aria-controls="mobile-menu" aria-expanded="false">
+            <i class="bi bi-list text-2xl text-indigo-400" aria-hidden="true"></i>
+          </button>
         </div>
-
-        <button id="menu-toggle" class="md:hidden rounded hover:bg-gray-200 dark:hover:bg-gray-800 p-2">
-          <i class="bi bi-list text-2xl text-indigo-600 dark:text-indigo-400"></i>
-        </button>
       </div>
-
     </div>
+
     <div id="mobile-menu"
-      class="md:hidden hidden bg-zinc-900/90 backdrop-blur-sm border-t border-zinc-700">
-      <a href="#home" class="block px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navHome">Home</a>
-      <a href="#about" class="block px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navAbout">About</a>
-      <a href="#services" class="block px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navServices">Services</a>
-      <a href="#contact" class="block px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navContact">Contact</a>
-      <div class="flex items-center justify-center space-x-4 py-4 border-t border-zinc-700">
-        <div class="flex items-center bg-black/50 border border-zinc-800 rounded-full py-1 px-2 h-8 w-auto space-x-1 font-jura text-sm">
-          <button type="button" data-lang-toggle data-lang-value="en" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="English">EN</button>
-          <span class="text-zinc-600">|</span>
-          <button type="button" data-lang-toggle data-lang-value="fr" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="Français">FR</button>
+      class="md:hidden hidden bg-zinc-900/95 backdrop-blur-sm border-t border-zinc-700 max-h-[calc(100vh-6rem)] overflow-y-auto">
+      <nav aria-label="Navigation mobile">
+        <a href="#home" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navHome">Accueil</a>
+        <a href="#about" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navAbout">À propos</a>
+        <a href="#impact" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navImpact">Impact</a>
+        <a href="#experience" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navExperience">Expérience</a>
+        <a href="#skills" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navSkills">Compétences</a>
+        <a href="#projects" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navProjects">Projets</a>
+        <a href="#services" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navServices">Services</a>
+        <a href="#contact" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 py-4 px-4 border-t border-zinc-700">
+        <div class="flex items-center bg-black/50 border border-zinc-800 rounded-full px-1 font-jura text-sm">
+          <button type="button" data-lang-toggle data-lang-value="en"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
+            aria-label="English" aria-pressed="false">EN</button>
+          <span class="text-zinc-600" aria-hidden="true">|</span>
+          <button type="button" data-lang-toggle data-lang-value="fr"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
+            aria-label="Français" aria-pressed="true">FR</button>
         </div>
-        <a href="https://github.com/hkrene">
-          <div class="bg-black/50 border border-zinc-800 rounded-full p-1 h-8 w-8 flex items-center justify-center">
-            <i class="bi bi bi-github text-lg text-indigo-600 dark:text-zinc-400"></i>
-          </div>
+
+        <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800"
+          aria-label="GitHub — Hirwa Rene">
+          <i class="bi bi-github text-lg text-zinc-300" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://t.me/hkrene" target="_blank" rel="noopener noreferrer"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800"
+          aria-label="Telegram — Hirwa Rene">
+          <i class="bi bi-telegram text-lg text-zinc-300" aria-hidden="true"></i>
+        </a>
+
+        <a data-cv-link href="assets/cv/Hirwa-Rene-CV-FR.pdf" download="Hirwa-Rene-CV-FR.pdf"
+          class="inline-flex min-h-11 items-center gap-2 rounded border border-dashed border-emerald-700 bg-emerald-600/20 px-4 py-2 font-bold text-emerald-300 hover:bg-emerald-600/30 transition-colors">
+          <i class="bi bi-download" aria-hidden="true"></i>
+          <span data-i18n="cvDownload">Télécharger mon CV</span>
         </a>
       </div>
     </div>
   </header>
-  <main class="pt-20 sm:pt-24 md:pt-28 lg:pt-32">
-    <section class="py-8 sm:py-12 md:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-x border-dashed border-zinc-800 relative">
-      <p class="absolute bottom-0 left-1 text-zinc-600 text-sm" data-i18n="sectionHero">Hero section</p>
-    </section>
-    <section class="w-full">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Texte -->
-        <div class="">
+  <main id="main-content" class="relative z-10 pt-24 sm:pt-28 lg:pt-32">
+    <section id="home" class="w-full border-y border-dashed border-zinc-800 bg-zinc-900/40 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="border-x border-dashed border-zinc-800">
           <h1
-            class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium font-orbitron text-zinc-500 leading-tight border-y border-dashed border-zinc-800 w-full py-4 sm:py-6 md:py-8 lg:py-10 bg-zinc-900/40 backdrop-blur-sm">
-            <div class="text-center sm:text-left" data-i18n-html="heroTitle">
-              Bonjour ! Je suis <span class="text-emerald-500">Rene</span><br />
-              Développeur <span class="text-amber-500">Fullstack</span> passionné
-            </div>
+            class="text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium font-orbitron text-zinc-200 leading-tight border-b border-dashed border-zinc-800 w-full px-4 sm:px-6 py-4 sm:py-6 md:py-8 lg:py-10">
+            <span class="block text-center sm:text-left break-words" data-i18n-html="heroTitle">Bonjour ! Je suis <span class="text-emerald-500">Hkrene</span><br />
+              Développeur <span class="text-amber-500">Fullstack</span> passionné</span>
           </h1>
 
-          <div class="py-2 sm:py-4 md:py-6 lg:py-8 border-x border-dashed border-zinc-800"></div>
+          <div class="py-2 sm:py-4 border-b border-dashed border-zinc-800"></div>
 
-
-          <div class="border-y border-dashed border-zinc-800 py-4 sm:py-6 md:py-8 lg:py-10 bg-zinc-900/40 backdrop-blur-sm font-jura">
-            <div class="max-w-4xl mx-auto">
-              <p class="text-sm sm:text-base md:text-lg lg:text-xl text-center sm:text-left leading-relaxed md:leading-loose" data-i18n="heroIntro">
+          <div class="border-b border-dashed border-zinc-800 py-4 sm:py-6 md:py-8 lg:py-10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6">
+              <p class="text-base sm:text-lg md:text-xl text-center sm:text-left leading-relaxed md:leading-loose" data-i18n="heroIntro">
                 Je conçois et développe des applications web & mobiles modernes en utilisant React, React Native, AdonisJS et TailwindCSS. Disponible pour missions freelance ou collaborations techniques.
               </p>
-              
+            </div>
+          </div>
+
+          <div class="py-2 sm:py-4 border-b border-dashed border-zinc-800"></div>
+
+          <div class="py-4 sm:py-6 md:py-8 lg:py-10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row flex-wrap gap-4 justify-center sm:justify-start">
+              <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-6 py-3 bg-emerald-600/20 backdrop-blur-sm text-zinc-300 font-bold border border-dashed border-zinc-700 hover:bg-emerald-600/30 transition-colors">
+                <i class="bi bi-github mr-2" aria-hidden="true"></i>
+                <span data-i18n="heroGithub">Mon GitHub</span>
+              </a>
+              <a href="https://api.whatsapp.com/send?phone=243971379450&amp;text=Bonjour%20Rene%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services."
+                target="_blank" rel="noopener noreferrer"
+                class="custom-border inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-6 py-3 bg-zinc-700/50 backdrop-blur-sm text-zinc-300 font-bold border border-amber-500 hover:bg-zinc-700/70 transition-colors">
+                <i class="bi bi-whatsapp mr-2" aria-hidden="true"></i>
+                <span data-i18n="heroContact">Me contacter</span>
+              </a>
+              <a data-cv-link href="assets/cv/Hirwa-Rene-CV-FR.pdf" download="Hirwa-Rene-CV-FR.pdf"
+                class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 bg-sky-600/20 backdrop-blur-sm text-sky-200 font-bold border border-dashed border-sky-700 hover:bg-sky-600/30 transition-colors">
+                <i class="bi bi-download" aria-hidden="true"></i>
+                <span data-i18n="cvDownload">Télécharger mon CV</span>
+              </a>
             </div>
           </div>
         </div>
-
-        <div class="py-2 sm:py-4 border-x border-dashed border-zinc-800"></div>
-
-        <div class="border-y border-dashed border-zinc-800 bg-zinc-900/40 backdrop-blur-sm py-4 sm:py-6 md:py-8 lg:py-10">
-          <div class="max-w-4xl mx-auto flex flex-col sm:flex-row gap-4 justify-center sm:justify-start">
-            <a href="https://github.com/hkrene" class="w-full sm:w-auto">
-              <button class="w-full sm:w-auto px-6 py-3 bg-emerald-600/20 backdrop-blur-sm text-zinc-400 font-bold border border-dashed border-zinc-700 hover:bg-emerald-600/30 transition-colors" data-i18n="heroGithub">
-                Mon github
-              </button>
-            </a>
-            <a href="https://api.whatsapp.com/send?phone=+243971379450&text=Bonjour%20Rene,%20je%20suis%20intéressé%20par%20vos%20services." class="w-full sm:w-auto">
-              <button
-                class="custom-border w-full sm:w-auto px-6 py-3 bg-zinc-700/50 backdrop-blur-sm text-zinc-400 font-bold border border-amber-500 hover:bg-zinc-700/70 transition-colors" data-i18n="heroContact">
-                Me contacter
-              </button>
-            </a>
-        </div>
       </div>
-
-
-      </div>
-    </section>
-
-    <!-- section d'espacement -->
-    <section class="py-8 sm:py-12 md:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 border-x border-dashed border-zinc-800 relative">
-      <p class="absolute bottom-0 left-1 text-zinc-600 text-sm" data-i18n="sectionAbout">about section</p>
     </section>
 
     <!-- Section À propos -->
     <section id="about"
       class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-y border-dashed border-zinc-800 relative bg-zinc-900/40 backdrop-blur-sm">
       <div
-      class="h-full w-full absolute inset-0 z-[-10] bg-[linear-gradient(#3f3f46_1px,transparent_1px),linear-gradient(90deg,#3f3f46_1px,transparent_1px)] [background-size:8px_8px] opacity-10 rounded-2xl">
-    </div>
+        class="theme-grid-overlay h-full w-full absolute inset-0 bg-[linear-gradient(#3f3f46_1px,transparent_1px),linear-gradient(90deg,#3f3f46_1px,transparent_1px)] [background-size:8px_8px] opacity-10 pointer-events-none"
+        aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div class="order-2 lg:order-1">
             <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-emerald-400 mb-6 lg:mb-8 xl:mb-10" data-i18n="aboutTitle">À propos de moi</h2>
             <p class="text-zinc-400 text-base sm:text-lg lg:text-xl xl:text-2xl leading-relaxed lg:leading-loose" data-i18n-html="aboutContent">
-              Passionné par la tech et l'innovation, je développe des solutions web & mobiles modernes, performantes et accessibles. Mon parcours m'a permis de maîtriser les technologies les plus récentes et de collaborer sur des projets variés, du site vitrine à l'application mobile complexe.<br />
+              Passionné par la tech et l'innovation, je conçois des applications web & mobiles modernes, performantes et accessibles avec React, React Native, Next.js, AdonisJS et Tailwind CSS. J'aime transformer des idées en interfaces claires, du site vitrine à l'application mobile.<br />
               <span class="text-amber-500">Basé en Afrique, ouvert à l'international.</span><br />
-              Je m'investis dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur.
+              Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec Giggle Academy.
             </p>
           </div>
           <div class="order-1 lg:order-2 flex justify-center">
             <div class="relative max-w-sm sm:max-w-md lg:max-w-lg">
-              <img src="https://res.cloudinary.com/drsd8adkq/image/upload/v1756494984/img_yygp5k.png" alt="Hirwa Rene avatar"
-                class="w-full h-auto shadow-lg  rounded-lg" />
+              <img src="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_600/v1756494984/img_yygp5k.png"
+                alt="Portrait de Hirwa René" data-i18n-alt="aboutImageAlt"
+                width="600" height="600" loading="lazy" decoding="async"
+                class="w-full h-auto shadow-lg rounded-lg" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- section d'espace -->
-    <section class="py-8 sm:py-12 md:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 border-x border-dashed border-zinc-800">
+    <!-- Section Impact / Au-delà du code -->
+    <section id="impact"
+      class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-b border-dashed border-zinc-800 relative bg-zinc-900/40 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-fuchsia-400 mb-5 sm:mb-6 lg:mb-8" data-i18n="impactTitle">Au-delà du code</h2>
+        <p class="max-w-3xl text-base sm:text-lg leading-relaxed lg:leading-loose text-zinc-400" data-i18n="impactIntro">
+          Le code n'est qu'un outil. Ce qui me motive, c'est de rendre la tech accessible, de l'éducation web3 en Afrique francophone à l'apprentissage des enfants.
+        </p>
 
+        <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <!-- Pilier 1 : Coinlect -->
+          <article class="group flex flex-col bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-emerald-700"
+            style="--glow-color: rgba(52, 211, 153, 0.18);">
+            <i class="bi bi-globe2 text-3xl sm:text-4xl text-emerald-400 mb-4" aria-hidden="true"></i>
+            <h3 class="font-orbitron text-lg sm:text-xl text-emerald-400 mb-3" data-i18n="impactWeb3Title">Web3 en Afrique francophone</h3>
+            <p class="text-base lg:text-lg leading-relaxed text-zinc-400 mb-4" data-i18n="impactWeb3Desc">
+              Fondateur de Coinlect, j'aide la communauté francophone à comprendre la blockchain et le web3 grâce à des contenus et formations simples, en français.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactWeb3Tag1">Blockchain</span>
+              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactWeb3Tag2">Web3</span>
+              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactWeb3Tag3">Éducation</span>
+              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactWeb3Tag4">Afrique francophone</span>
+            </div>
+            <div class="mt-auto flex flex-col sm:flex-row flex-wrap gap-3">
+              <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-emerald-600/20 text-emerald-300 rounded font-bold font-jura border border-dashed border-emerald-700 hover:bg-emerald-600/30 transition-colors">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-i18n="impactVisitCoinlect">Découvrir Coinlect</span>
+              </a>
+              <a href="#experience" data-experience-filter="web3"
+                class="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-zinc-900/50 text-zinc-300 rounded font-bold font-jura border border-dashed border-zinc-700 hover:bg-zinc-900/80 transition-colors">
+                <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                <span data-i18n="impactSeeExperience">Voir mon expérience</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pilier 2 : Giggle Academy -->
+          <article class="group flex flex-col bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-amber-700"
+            style="--glow-color: rgba(251, 191, 36, 0.18);">
+            <i class="bi bi-mortarboard text-3xl sm:text-4xl text-amber-400 mb-4" aria-hidden="true"></i>
+            <h3 class="font-orbitron text-lg sm:text-xl text-amber-400 mb-3" data-i18n="impactGiggleTitle">Éducation des enfants</h3>
+            <!-- TODO(Giggle Academy): the exact role/activities are not confirmed yet. Add them here and in script.js when known. -->
+            <p class="text-base lg:text-lg leading-relaxed text-zinc-400 mb-4" data-i18n="impactGiggleDesc">
+              Avec Giggle Academy, je contribue à rendre un apprentissage de qualité accessible aux enfants.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactGiggleTag1">Éducation</span>
+              <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactGiggleTag2">Enfants</span>
+              <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactGiggleTag3">Apprentissage</span>
+            </div>
+            <div class="mt-auto flex flex-col sm:flex-row flex-wrap gap-3">
+              <!-- TODO(Giggle Academy): add the official link button here once the URL is confirmed.
+              <a href="[LINK]" target="_blank" rel="noopener noreferrer" class="...">...</a>
+              -->
+              <a href="#experience" data-experience-filter="children"
+                class="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-zinc-900/50 text-zinc-300 rounded font-bold font-jura border border-dashed border-zinc-700 hover:bg-zinc-900/80 transition-colors">
+                <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                <span data-i18n="impactSeeExperience">Voir mon expérience</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- TODO(stats): optional stats row. Uncomment only when real, verified numbers are available.
+        <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="border border-dashed border-zinc-700 rounded-xl p-4 text-center">
+            <p class="text-2xl font-orbitron text-emerald-400">[NUMBER]</p>
+            <p class="text-sm text-zinc-400">[LABEL]</p>
+          </div>
+        </div>
+        -->
+      </div>
+    </section>
+
+    <!-- Section Expérience -->
+    <section id="experience"
+      class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-b border-dashed border-zinc-800 relative bg-zinc-900/80 backdrop-blur-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-sky-400 mb-5 sm:mb-6 lg:mb-8" data-i18n="experienceTitle">Expérience</h2>
+        <p class="max-w-3xl text-base sm:text-lg leading-relaxed text-zinc-400" data-i18n="experienceIntro">Parcours, formations et engagements.</p>
+
+        <div class="mt-6 sm:mt-8">
+          <div class="experience-filters" role="tablist" data-experience-tablist
+            aria-label="Filtrer l'expérience par catégorie">
+            <button type="button" role="tab" id="experience-tab-all" aria-selected="true"
+              aria-controls="experience-panel" tabindex="0" data-filter="all" class="experience-filter"
+              data-i18n="filterAll">Tout</button>
+            <button type="button" role="tab" id="experience-tab-developer" aria-selected="false"
+              aria-controls="experience-panel" tabindex="-1" data-filter="developer" class="experience-filter"
+              data-i18n="filterDeveloper">Développeur</button>
+            <button type="button" role="tab" id="experience-tab-training" aria-selected="false"
+              aria-controls="experience-panel" tabindex="-1" data-filter="training" class="experience-filter"
+              data-i18n="filterTraining">Formation &amp; Coaching</button>
+            <button type="button" role="tab" id="experience-tab-web3" aria-selected="false"
+              aria-controls="experience-panel" tabindex="-1" data-filter="web3" class="experience-filter"
+              data-i18n="filterWeb3">Web3 &amp; Communauté</button>
+            <button type="button" role="tab" id="experience-tab-children" aria-selected="false"
+              aria-controls="experience-panel" tabindex="-1" data-filter="children" class="experience-filter"
+              data-i18n="filterChildren">Éducation des enfants</button>
+            <button type="button" role="tab" id="experience-tab-education" aria-selected="false"
+              aria-controls="experience-panel" tabindex="-1" data-filter="education" class="experience-filter"
+              data-i18n="filterEducation">Éducation</button>
+          </div>
+
+          <div id="experience-panel" class="experience-panel mt-8 sm:mt-10" role="tabpanel"
+            aria-labelledby="experience-tab-all" tabindex="0">
+            <!-- The timeline is rendered by script.js from the `experiences` array. -->
+          </div>
+
+          <noscript>
+            <p class="mt-6 text-zinc-400 text-center">
+              Activez JavaScript pour afficher la chronologie interactive. / Enable JavaScript to display the interactive timeline.
+            </p>
+          </noscript>
+
+          <div class="mt-10 sm:mt-12 flex justify-center">
+            <a data-cv-link href="assets/cv/Hirwa-Rene-CV-FR.pdf" download="Hirwa-Rene-CV-FR.pdf"
+              class="inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 bg-sky-600/20 text-sky-200 font-bold border border-dashed border-sky-700 hover:bg-sky-600/30 transition-colors">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span data-i18n="cvDownload">Télécharger mon CV</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Section Compétences -->
@@ -227,20 +437,37 @@
       class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-y border-dashed border-zinc-800 relative bg-zinc-900/40 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-sky-400 mb-8 sm:mb-12 lg:mb-16 xl:mb-20 text-center lg:text-left" data-i18n="skillsTitle">Compétences</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 xl:gap-10">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8 xl:gap-10">
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <i class="bi bi-bootstrap text-3xl sm:text-4xl text-indigo-400 mb-2"></i>
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <i class="bi bi-bootstrap text-[2rem] sm:text-[2.25rem] text-indigo-400 mb-2" aria-hidden="true"></i>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">Bootstrap</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#61DAFB"> <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" /> </svg>
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#61DAFB"
+              class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true"> <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" /> </svg>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">React</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="#38bdf8" class="mb-2 sm:w-9 sm:h-9">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f4f4f5"
+              class="nextjs-icon w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
+              <path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" />
+            </svg>
+            <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">Next.js</span>
+          </div>
+          <div
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#61DAFB"
+              class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
+              <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" />
+            </svg>
+            <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">React Native</span>
+          </div>
+          <div
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#38bdf8" class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 
                     C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 
                     C16.337,6.182,14.976,4.8,12.001,4.8z 
@@ -251,40 +478,41 @@
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">TailwindCSS</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="#e34c26" class="mb-2 sm:w-9 sm:h-9">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#e34c26" class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path
                 d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z" />
             </svg>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">HTML/CSS</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="#336791" class="mb-2 sm:w-9 sm:h-9">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#336791" class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path
                 d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698z" />
             </svg>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">PostgreSQL</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="#5A45FF" class="mb-2 sm:w-9 sm:h-9">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#5A45FF" class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path
                 d="M0 12c0 9.68 2.32 12 12 12s12-2.32 12-12S21.68 0 12 0 0 2.32 0 12Zm4.84 2.492 3.762-8.555C9.238 4.498 10.46 3.716 12 3.716c1.54 0 2.762.781 3.398 2.223l3.762 8.554c.172.418.32.953.32 1.418 0 2.125-1.492 3.617-3.617 3.617-.726 0-1.3-.183-1.883-.37-.597-.192-1.203-.387-1.98-.387-.77 0-1.39.195-1.996.386-.59.188-1.168.371-1.867.371-2.125 0-3.617-1.492-3.617-3.617 0-.465.148-1 .32-1.418ZM12 7.43l-3.715 8.406c1.102-.512 2.371-.758 3.715-.758 1.297 0 2.613.246 3.664.758Z" />
             </svg>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">AdonisJS</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="#264de4" class="mb-2 sm:w-9 sm:h-9">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#264de4" class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path
                 d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63" />
             </svg>
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">CSS3</span>
           </div>
           <div
-            class="flex flex-col items-center border border-zinc-800 p-4 sm:p-6 hover:scale-105 transition-transform rounded-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f7df1e" width="24" height="24">
+            class="skill-card flex flex-col items-center border border-zinc-800 p-4 sm:p-6 rounded-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f7df1e"
+              class="w-8 h-8 sm:w-9 sm:h-9 mb-2" aria-hidden="true">
               <path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/>
             </svg> 
             <span class="font-jura text-zinc-300 text-sm sm:text-base text-center">Javascript </span>
@@ -301,12 +529,14 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           <!-- Carte Projet 1 -->
           <div
-            class="group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl hover:scale-[1.03] hover:shadow-2xl transition-transform relative overflow-hidden border border-zinc-700">
+            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle,rgba(80,255,200,0.08)_0%,transparent_70%)] pointer-events-none">
+              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(80,255,200,0.08)_0%,transparent_70%)] pointer-events-none">
             </div>
             <img src="https://i.pinimg.com/1200x/6d/81/19/6d8119800984fb11d86584c2c826869e.jpg"
-              alt="Projet 1" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
+              alt="Aperçu visuel du projet Dashboard Analytics" data-i18n-alt="project1Alt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
             <h3 class="font-orbitron text-base sm:text-lg text-emerald-400 mb-2" data-i18n="project1Title">Dashboard Analytics</h3>
             <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project1Desc">Tableau de bord interactif pour visualiser des données en temps réel, avec filtres avancés et animations.</p>
             <div class="flex flex-wrap gap-2 mb-4">
@@ -314,17 +544,19 @@
               <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">TailwindCSS</span>
               <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">Chart.js</span>
             </div>
-            <a href="#" target="_blank"
-              class="inline-block w-full sm:w-auto text-center px-4 py-2 bg-emerald-600/20 text-emerald-300 rounded font-bold font-jura hover:bg-emerald-600/40 transition" data-i18n="viewProject">Voir le projet</a>
+            <!-- TODO(project 1): no public link yet; replace this badge with a real link when available. -->
+            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
           </div>
           <!-- Carte Projet 2 -->
           <div
-            class="group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl hover:scale-[1.03] hover:shadow-2xl transition-transform relative overflow-hidden border border-zinc-700">
+            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
+              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
             </div>
             <img src="https://i.pinimg.com/1200x/71/bb/ad/71bbad33e6a71401ef017a89df42a46a.jpg"
-              alt="Projet 2" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
+              alt="Aperçu visuel du projet App Mobile Santé" data-i18n-alt="project2Alt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
             <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project2Title">App Mobile Santé</h3>
             <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project2Desc">Application mobile pour le suivi de la santé, notifications personnalisées et synchronisation cloud.</p>
             <div class="flex flex-wrap gap-2 mb-4">
@@ -332,54 +564,60 @@
               <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Expo</span>
               <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Firebase</span>
             </div>
-            <a href="#" target="_blank"
-              class="inline-block w-full sm:w-auto text-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
+            <!-- TODO(project 2): no public link yet; replace this badge with a real link when available. -->
+            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
           </div>
           <!-- Carte Projet 3 -->
           <div
-            class="group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl hover:scale-[1.03] hover:shadow-2xl transition-transform relative overflow-hidden border border-zinc-700">
+            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
+              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
             </div>
-            <img src="https://res.cloudinary.com/drsd8adkq/image/upload/v1748953721/drdeborakayembe_wmx5eu.png"
-              alt="Projet 2" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
+            <img src="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_800,h_450,c_fill/v1748953721/drdeborakayembe_wmx5eu.png"
+              alt="Aperçu du portfolio de Debora Kayembe" data-i18n-alt="project3Alt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
             <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project3Title">Portfolio website</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project3Desc">Personal portfolio showcasing the journey and achievements of Debora Kayembe, a Congolese-born human rights lawyer, linguist, and political activist.</p>
+            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project3Desc">Portfolio personnel présentant le parcours et les réalisations de Debora Kayembe, avocate des droits humains, linguiste et militante politique, née au Congo.</p>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="bg-blue-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React</span>
               <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
               <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Netlify</span>
             </div>
-            <a href="https://deborakayembe.netlify.app/" target="_blank"
-              class="inline-block w-full sm:w-auto text-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
+            <a href="https://deborakayembe.netlify.app/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
           </div>
           <!-- Carte Projet 4 -->
           <div
-            class="group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl hover:scale-[1.03] hover:shadow-2xl transition-transform relative overflow-hidden border border-zinc-700">
+            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
+              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
             </div>
-            <img src="https://res.cloudinary.com/drsd8adkq/image/upload/v1756491558/mobileservices_rful0y.png"
-              alt="Projet 2" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
+            <img src="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_800,h_450,c_fill/v1756491558/mobileservices_rful0y.png"
+              alt="Aperçu du site Mobile Services" data-i18n-alt="project4Alt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
             <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project4Title">Mobile Services</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project4Desc">Modern responsive website for a phone repair service.</p>
+            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project4Desc">Site web moderne et responsive pour un service de réparation téléphonique.</p>
             <div class="flex flex-wrap gap-2 mb-4">
               <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React</span>
               <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
               <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Netlify</span>
             </div>
-            <a href="https://mobileservices.netlify.app/" target="_blank"
-              class="inline-block w-full sm:w-auto text-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
+            <a href="https://mobileservices.netlify.app/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
           </div>
           
           <!-- Carte Projet 5 -->
           <div
-            class="group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl hover:scale-[1.03] hover:shadow-2xl transition-transform relative overflow-hidden border border-zinc-700 md:col-span-2">
+            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700 md:col-span-2">
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle,rgba(180,80,255,0.08)_0%,transparent_70%)] pointer-events-none">
+              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(180,80,255,0.08)_0%,transparent_70%)] pointer-events-none">
             </div>
-            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
-              alt="Projet 3" class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&h=450&q=80"
+              alt="Aperçu visuel de la Plateforme Freelance" data-i18n-alt="project5Alt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
             <h3 class="font-orbitron text-base sm:text-lg text-fuchsia-400 mb-2" data-i18n="project5Title">Plateforme Freelance</h3>
             <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project5Desc">Plateforme web pour mettre en relation freelances et clients, gestion de profils, messagerie et paiements sécurisés.</p>
             <div class="flex flex-wrap gap-2 mb-4">
@@ -387,8 +625,8 @@
               <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">AdonisJS</span>
               <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">PostgreSQL</span>
             </div>
-            <a href="#" target="_blank"
-              class="inline-block w-full sm:w-auto text-center px-4 py-2 bg-fuchsia-600/20 text-fuchsia-300 rounded font-bold font-jura hover:bg-fuchsia-600/40 transition" data-i18n="viewProject">Voir le projet</a>
+            <!-- TODO(project 5): no public link yet; replace this badge with a real link when available. -->
+            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
           </div>
         </div>
       </div>
@@ -399,25 +637,25 @@
       class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-b border-dashed border-zinc-800 relative bg-zinc-900/80 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-emerald-400 mb-8 sm:mb-12 lg:mb-16 xl:mb-20 text-center lg:text-left" data-i18n="servicesTitle">Services</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 xl:gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 xl:gap-12">
           <!-- Service 1 -->
           <div
-            class="flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl hover:scale-105 transition-transform border border-emerald-700">
-            <i class="bi bi-window text-3xl sm:text-4xl text-emerald-400 mb-4"></i>
+            class="service-card flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-emerald-700">
+            <i class="bi bi-window text-3xl sm:text-4xl text-emerald-400 mb-4" aria-hidden="true"></i>
             <h3 class="font-orbitron text-base sm:text-lg text-emerald-400 mb-2 text-center" data-i18n="service1Title">Développement Web</h3>
             <p class="text-zinc-400 text-center text-sm sm:text-base" data-i18n="service1Desc">Sites vitrines, applications web modernes, dashboards, e-commerce, SEO, performance et accessibilité.</p>
           </div>
           <!-- Service 2 -->
           <div
-            class="flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl hover:scale-105 transition-transform border border-sky-700">
-            <i class="bi bi-phone text-3xl sm:text-4xl text-sky-400 mb-4"></i>
+            class="service-card flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-sky-700">
+            <i class="bi bi-phone text-3xl sm:text-4xl text-sky-400 mb-4" aria-hidden="true"></i>
             <h3 class="font-orbitron text-base sm:text-lg text-sky-400 mb-2 text-center" data-i18n="service2Title">Développement Mobile</h3>
             <p class="text-zinc-400 text-center text-sm sm:text-base" data-i18n="service2Desc">Applications mobiles cross-platform (iOS & Android) performantes, UI/UX soignée, notifications, synchronisation cloud.</p>
           </div>
           <!-- Service 3 -->
           <div
-            class="flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl hover:scale-105 transition-transform border border-amber-700">
-            <i class="bi bi-lightbulb text-3xl sm:text-4xl text-amber-400 mb-4"></i>
+            class="service-card flex flex-col items-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-amber-700">
+            <i class="bi bi-lightbulb text-3xl sm:text-4xl text-amber-400 mb-4" aria-hidden="true"></i>
             <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2 text-center" data-i18n="service3Title">Conseil & Formation</h3>
             <p class="text-zinc-400 text-center text-sm sm:text-base" data-i18n="service3Desc">Accompagnement technique, audit, formation sur les technologies modernes, ateliers personnalisés.</p>
           </div>
@@ -442,16 +680,20 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-indigo-400 mb-8 sm:mb-12 lg:mb-16 xl:mb-20 text-center lg:text-left" data-i18n="contactTitle">Contact</h2>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16">
-          <!-- Formulaire de contact -->
+          <!--
+            TODO(contact form): ce formulaire n'a pas encore de backend / this form has no backend yet.
+            Options: (1) fallback mailto:, (2) Formspree, (3) Web3Forms, (4) Netlify Forms.
+            Wire it only after choosing a provider.
+          -->
           <form class="bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-indigo-700 flex flex-col gap-4 sm:gap-6">
             <div>
               <label for="name" class="block text-zinc-400 font-jura mb-2 text-sm sm:text-base" data-i18n="contactName">Nom</label>
-              <input type="text" id="name" name="name" required
+              <input type="text" id="name" name="name" autocomplete="name" required
                 class="w-full px-4 py-3 rounded bg-zinc-900/80 border border-zinc-700 text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base" />
             </div>
             <div>
               <label for="email" class="block text-zinc-400 font-jura mb-2 text-sm sm:text-base" data-i18n="contactEmail">Email</label>
-              <input type="email" id="email" name="email" required
+              <input type="email" id="email" name="email" autocomplete="email" required
                 class="w-full px-4 py-3 rounded bg-zinc-900/80 border border-zinc-700 text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base" />
             </div>
             <div>
@@ -460,36 +702,50 @@
                 class="w-full px-4 py-3 rounded bg-zinc-900/80 border border-zinc-700 text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm sm:text-base resize-none"></textarea>
             </div>
             <button type="submit"
-              class="w-full px-6 py-3 bg-indigo-600/20 text-indigo-300 rounded font-bold font-jura hover:bg-indigo-600/40 transition text-sm sm:text-base" data-i18n="contactSend">Envoyer</button>
+              class="inline-flex min-h-11 w-full items-center justify-center px-6 py-3 bg-indigo-600/20 text-indigo-300 rounded font-bold font-jura hover:bg-indigo-600/40 transition text-sm sm:text-base" data-i18n="contactSend">Envoyer</button>
           </form>
           <!-- Infos de contact -->
           <div
             class="flex flex-col gap-6 sm:gap-8 justify-center bg-zinc-800/60 rounded-2xl p-6 sm:p-8 shadow-xl border border-indigo-700">
             <div class="flex items-center gap-3 sm:gap-4">
-              <i class="bi bi-envelope text-lg sm:text-xl text-indigo-400"></i>
-              <span class="text-zinc-300 font-jura text-sm sm:text-base break-all">hirwarene6@gmail.com</span>
+              <i class="bi bi-envelope text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="mailto:hirwarene6@gmail.com"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura text-sm sm:text-base break-all hover:text-indigo-300 transition-colors">hirwarene6@gmail.com</a>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-              <i class="bi bi-telephone text-lg sm:text-xl text-indigo-400"></i>
-              <span class="text-zinc-300 font-jura text-sm sm:text-base">
-                <a href="https://api.whatsapp.com/send?phone=+243971379450&text=Bonjour%20Rene,%20je%20suis%20intéressé%20par%20vos%20services.">
-                  +243 971 379 450
-                </a>
-                
-              </span>
+              <i class="bi bi-telephone text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="https://api.whatsapp.com/send?phone=243971379450&amp;text=Bonjour%20Rene%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20vos%20services."
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura text-sm sm:text-base hover:text-emerald-400 transition-colors">
+                +243 971 379 450
+              </a>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-              <i class="bi bi-github text-lg sm:text-xl text-indigo-400"></i>
-              <a href="https://github.com/hkrene" target="_blank"
-                class="text-zinc-300 font-jura hover:text-emerald-400 transition text-sm sm:text-base break-all">Hirwa Rene</a>
+              <i class="bi bi-github text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura hover:text-emerald-400 transition-colors text-sm sm:text-base break-all">Hirwa Rene</a>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-              <i class="bi bi-linkedin text-lg sm:text-xl text-indigo-400"></i>
-              <a href="https://www.linkedin.com/in/hirwa-rene-550242216/" target="_blank" class="text-zinc-300 font-jura hover:text-sky-400 transition text-sm sm:text-base">Hirwa Rene</a>
+              <i class="bi bi-linkedin text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="https://www.linkedin.com/in/hkrene" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura hover:text-sky-400 transition-colors text-sm sm:text-base">Hirwa Rene</a>
             </div>
             <div class="flex items-center gap-3 sm:gap-4">
-              <i class="bi bi-twitter-x text-lg sm:text-xl text-indigo-400"></i>
-              <a href="https://x.com/0XhkRene" target="_blank" class="text-zinc-300 font-jura hover:text-fuchsia-400 transition text-sm sm:text-base">Hirwa Rene</a>
+              <i class="bi bi-twitter-x text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="https://x.com/0Xhkrene" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura hover:text-fuchsia-400 transition-colors text-sm sm:text-base">Hirwa Rene</a>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+              <i class="bi bi-telegram text-lg sm:text-xl text-indigo-400" aria-hidden="true"></i>
+              <a href="https://t.me/hkrene" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-zinc-300 font-jura hover:text-sky-400 transition-colors text-sm sm:text-base">Hirwa Rene</a>
+            </div>
+            <div class="pt-1">
+              <a data-cv-link href="assets/cv/Hirwa-Rene-CV-FR.pdf" download="Hirwa-Rene-CV-FR.pdf"
+                class="inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-3 bg-sky-600/20 text-sky-200 font-bold border border-dashed border-sky-700 hover:bg-sky-600/30 transition-colors">
+                <i class="bi bi-download" aria-hidden="true"></i>
+                <span data-i18n="cvDownload">Télécharger mon CV</span>
+              </a>
             </div>
           </div>
         </div>
@@ -497,40 +753,42 @@
     </section>
 
   </main>
-  <div class="fixed -bottom-32 z-[-10] flex w-full flex justify-center">
-    <div class="bg-emerald-900 w-64 h-64 blur-2xl rounded-full">
-
-    </div>
+  <div class="pointer-events-none fixed -bottom-32 left-0 z-0 flex w-full justify-center" aria-hidden="true">
+    <div class="footer-glow bg-emerald-900 w-64 h-64 blur-2xl rounded-full"></div>
   </div>
-  <footer class="mt-12 sm:mt-16 lg:mt-24 xl:mt-32 mb-8 lg:mb-12 xl:mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+  <footer
+    class="relative z-10 mt-12 sm:mt-16 lg:mt-24 xl:mt-32 mb-8 lg:mb-12 xl:mb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
 
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4 lg:gap-8">
-      <div class="flex flex-col items-center sm:items-start space-y-3 sm:space-y-2">
-        <a href="/" class="flex items-center space-x-2">
-          <!-- <svg class="h-6 w-6 text-indigo-600 dark:text-indigo-400"></svg> -->
-          <span class="font-medium text-sm sm:text-md text-zinc-800 dark:text-zinc-300 font-orbitron">Hirwa Rene</span>
+    <div class="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+      <div class="flex flex-col items-center gap-3 sm:items-start">
+        <a href="#home" class="inline-flex min-h-11 items-center space-x-2">
+          <span class="font-medium text-sm text-zinc-300 font-orbitron">Hirwa Rene</span>
         </a>
-        <div class="flex space-x-3 sm:space-x-2">
-          <a href="https://github.com/hkrene" target="_blank">
-            <div class="bg-black/50 border border-zinc-800 p-1 h-7 w-7 sm:h-6 sm:w-6 flex items-center justify-center rounded">
-              <i class="bi bi-github text-sm sm:text-md text-indigo-600 dark:text-zinc-400"></i>
-            </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+          <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub — Hirwa Rene"
+            class="inline-flex h-11 w-11 items-center justify-center rounded bg-black/50 border border-zinc-800 text-zinc-400 hover:text-emerald-400 transition-colors">
+            <i class="bi bi-github text-lg" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/in/hirwa-rene-550242216/" target="_blank">
-            <div class="bg-black/50 border border-zinc-800 p-1 h-7 w-7 sm:h-6 sm:w-6 flex items-center justify-center rounded">
-              <i class="bi bi-linkedin text-sm sm:text-md text-indigo-600 dark:text-zinc-400"></i>
-            </div>
+          <a href="https://www.linkedin.com/in/hkrene" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn — Hirwa Rene"
+            class="inline-flex h-11 w-11 items-center justify-center rounded bg-black/50 border border-zinc-800 text-zinc-400 hover:text-sky-400 transition-colors">
+            <i class="bi bi-linkedin text-lg" aria-hidden="true"></i>
           </a>
-          <a href="https://x.com/0XhkRene" target="_blank">
-            <div class="bg-black/50 border border-zinc-800 p-1 h-7 w-7 sm:h-6 sm:w-6 flex items-center justify-center rounded">
-              <i class="bi bi-twitter-x text-sm sm:text-md text-indigo-600 dark:text-zinc-400"></i>
-            </div>
+          <a href="https://x.com/0Xhkrene" target="_blank" rel="noopener noreferrer"
+            aria-label="X (Twitter) — Hirwa Rene"
+            class="inline-flex h-11 w-11 items-center justify-center rounded bg-black/50 border border-zinc-800 text-zinc-400 hover:text-fuchsia-400 transition-colors">
+            <i class="bi bi-twitter-x text-lg" aria-hidden="true"></i>
           </a>
-
+          <a href="https://t.me/hkrene" target="_blank" rel="noopener noreferrer"
+            aria-label="Telegram — Hirwa Rene"
+            class="inline-flex h-11 w-11 items-center justify-center rounded bg-black/50 border border-zinc-800 text-zinc-400 hover:text-sky-400 transition-colors">
+            <i class="bi bi-telegram text-lg" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
-      <div class="flex space-x-6 sm:space-x-4 lg:space-x-6 xl:space-x-8 items-center"> 
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:justify-end" aria-hidden="true">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#5A45FF" width="24" height="24"> <path d="M0 12c0 9.68 2.32 12 12 12s12-2.32 12-12S21.68 0 12 0 0 2.32 0 12Zm4.84 2.492 3.762-8.555C9.238 4.498 10.46 3.716 12 3.716c1.54 0 2.762.781 3.398 2.223l3.762 8.554c.172.418.32.953.32 1.418 0 2.125-1.492 3.617-3.617 3.617-.726 0-1.3-.183-1.883-.37-.597-.192-1.203-.387-1.98-.387-.77 0-1.39.195-1.996.386-.59.188-1.168.371-1.867.371-2.125 0-3.617-1.492-3.617-3.617 0-.465.148-1 .32-1.418ZM12 7.43l-3.715 8.406c1.102-.512 2.371-.758 3.715-.758 1.297 0 2.613.246 3.664.758Z" /> </svg> 
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#61DAFB"> <path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z" /> </svg> 
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#336791" width="24" height="24"> <path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z" /> 
@@ -545,15 +803,19 @@
     </div>
 
     <div class="border-t border-zinc-800 w-full mt-6 sm:mt-8"></div>
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-0 pt-4 sm:pt-6">
-      <div class="text-zinc-400 text-sm" data-i18n="footerCopyright">
+    <div class="flex flex-col items-center justify-between gap-4 pt-4 sm:flex-row sm:pt-6">
+      <div class="text-zinc-400 text-sm text-center sm:text-left" data-i18n="footerCopyright">
         &copy; Copyright 2026
       </div>
-      <div class="flex items-center space-x-4 lg:space-x-6">
-        <div class="flex items-center bg-black/50 border border-zinc-800 rounded-full py-1 px-2 h-8 w-auto space-x-1 font-jura text-sm">
-          <button type="button" data-lang-toggle data-lang-value="en" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="English">EN</button>
-          <span class="text-zinc-600">|</span>
-          <button type="button" data-lang-toggle data-lang-value="fr" class="px-2 py-0.5 rounded text-zinc-400 hover:text-zinc-200 transition" aria-label="Français">FR</button>
+      <div class="flex items-center gap-4 lg:gap-6">
+        <div class="flex items-center gap-1 rounded-full border border-zinc-800 bg-black/50 p-1 font-jura text-sm">
+          <button type="button" data-lang-toggle data-lang-value="en"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-3 text-zinc-400 hover:text-zinc-200 transition-colors"
+            aria-label="English">EN</button>
+          <span class="text-zinc-600" aria-hidden="true">|</span>
+          <button type="button" data-lang-toggle data-lang-value="fr"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded px-3 text-zinc-400 hover:text-zinc-200 transition-colors"
+            aria-label="Français">FR</button>
         </div>
       </div>
     </div>
