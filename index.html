@@ -154,20 +154,20 @@
 
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <button type="button" data-theme-toggle
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors"
-            aria-label="Activer le thème clair" aria-pressed="false">
+            class="hidden md:inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors"
+            aria-label="Switch to light theme" aria-pressed="false">
             <i class="bi bi-sun text-lg theme-icon theme-icon-sun" aria-hidden="true"></i>
             <i class="bi bi-moon text-lg theme-icon theme-icon-moon" aria-hidden="true"></i>
           </button>
 
           <div class="hidden sm:flex items-center bg-black/50 border border-zinc-800 rounded-full px-1 font-jura text-sm">
             <button type="button" data-lang-toggle data-lang-value="en"
-              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
-              aria-label="English" aria-pressed="false">EN</button>
+              class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-amber-500 font-semibold transition"
+              aria-label="English" aria-pressed="true">EN</button>
             <span class="text-zinc-600" aria-hidden="true">|</span>
             <button type="button" data-lang-toggle data-lang-value="fr"
               class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
-              aria-label="Français" aria-pressed="true">FR</button>
+              aria-label="Français" aria-pressed="false">FR</button>
           </div>
 
           <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
@@ -178,7 +178,7 @@
 
           <button id="menu-toggle" type="button"
             class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded hover:bg-zinc-800 transition-colors"
-            aria-label="Ouvrir le menu" aria-controls="mobile-menu" aria-expanded="false">
+            aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
             <i class="bi bi-list text-2xl text-indigo-400" aria-hidden="true"></i>
           </button>
         </div>
@@ -187,13 +187,13 @@
 
     <div id="mobile-menu"
       class="md:hidden hidden bg-zinc-900/95 backdrop-blur-sm border-t border-zinc-700 max-h-[calc(100vh-6rem)] overflow-y-auto">
-      <nav aria-label="Navigation mobile">
-        <a href="#home" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navHome">Accueil</a>
-        <a href="#about" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navAbout">À propos</a>
+      <nav aria-label="Mobile navigation">
+        <a href="#home" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navHome">Home</a>
+        <a href="#about" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navAbout">About</a>
         <a href="#impact" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navImpact">Impact</a>
-        <a href="#experience" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navExperience">Expérience</a>
-        <a href="#skills" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navSkills">Compétences</a>
-        <a href="#projects" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navProjects">Projets</a>
+        <a href="#experience" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navExperience">Experience</a>
+        <a href="#skills" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navSkills">Skills</a>
+        <a href="#projects" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navProjects">Projects</a>
         <a href="#services" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navServices">Services</a>
         <a href="#contact" class="flex min-h-11 items-center px-4 py-3 hover:bg-zinc-800 text-zinc-300" data-i18n="navContact">Contact</a>
       </nav>
@@ -201,12 +201,12 @@
       <div class="flex flex-wrap items-center justify-center gap-3 py-4 px-4 border-t border-zinc-700">
         <div class="flex items-center bg-black/50 border border-zinc-800 rounded-full px-1 font-jura text-sm">
           <button type="button" data-lang-toggle data-lang-value="en"
-            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
-            aria-label="English" aria-pressed="false">EN</button>
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-amber-500 font-semibold transition"
+            aria-label="English" aria-pressed="true">EN</button>
           <span class="text-zinc-600" aria-hidden="true">|</span>
           <button type="button" data-lang-toggle data-lang-value="fr"
             class="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-zinc-400 hover:text-zinc-200 transition"
-            aria-label="Français" aria-pressed="true">FR</button>
+            aria-label="Français" aria-pressed="false">FR</button>
         </div>
 
         <a href="https://github.com/hkrene" target="_blank" rel="noopener noreferrer"
@@ -221,7 +221,14 @@
           <i class="bi bi-telegram text-lg text-zinc-300" aria-hidden="true"></i>
         </a>
 
-        <a data-cv-link href="assets/cv/Hirwa-Rene-CV-FR.pdf" download="Hirwa-Rene-CV-FR.pdf"
+        <button type="button" data-theme-toggle
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600 transition-colors"
+          aria-label="Switch to light theme" aria-pressed="false">
+          <i class="bi bi-sun text-lg theme-icon theme-icon-sun" aria-hidden="true"></i>
+          <i class="bi bi-moon text-lg theme-icon theme-icon-moon" aria-hidden="true"></i>
+        </button>
+
+        <a data-cv-link href="assets/cv/Hirwa-Rene-CV-EN.pdf" download="Hirwa-Rene-CV-EN.pdf"
           class="inline-flex min-h-11 items-center gap-2 rounded border border-dashed border-emerald-700 bg-emerald-600/20 px-4 py-2 font-bold text-emerald-300 hover:bg-emerald-600/30 transition-colors">
           <i class="bi bi-download" aria-hidden="true"></i>
           <span data-i18n="cvDownload">Télécharger mon CV</span>
@@ -289,7 +296,7 @@
             <p class="text-zinc-400 text-base sm:text-lg lg:text-xl xl:text-2xl leading-relaxed lg:leading-loose" data-i18n-html="aboutContent">
               Passionné par la tech et l'innovation, je conçois des applications web & mobiles modernes, performantes et accessibles avec React, React Native, Next.js, AdonisJS et Tailwind CSS. J'aime transformer des idées en interfaces claires, du site vitrine à l'application mobile.<br />
               <span class="text-amber-500">Basé en Afrique, ouvert à l'international.</span><br />
-              Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec Giggle Academy.
+              Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Giggle Academy.</a>
             </p>
           </div>
           <div class="order-1 lg:order-2 flex justify-center">
@@ -357,9 +364,10 @@
               <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura" data-i18n="impactGiggleTag3">Apprentissage</span>
             </div>
             <div class="mt-auto flex flex-col sm:flex-row flex-wrap gap-3">
-              <!-- TODO(Giggle Academy): add the official link button here once the URL is confirmed.
-              <a href="[LINK]" target="_blank" rel="noopener noreferrer" class="...">...</a>
-              -->
+              <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-amber-600/30 text-amber-300 rounded font-bold font-jura border border-dashed border-amber-500 hover:bg-amber-600/50 transition-colors">
+                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                <span data-i18n="impactGiggleLink">Visiter le site</span>
+              </a>
               <a href="#experience" data-experience-filter="children"
                 class="inline-flex min-h-11 items-center justify-center gap-2 px-4 py-2 bg-zinc-900/50 text-zinc-300 rounded font-bold font-jura border border-dashed border-zinc-700 hover:bg-zinc-900/80 transition-colors">
                 <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
@@ -521,113 +529,196 @@
       </div>
     </section>
 
-    <!-- Section Projets (à venir) -->
+    <!-- Section Projects -->
     <section id="projects"
       class="w-full py-12 sm:py-16 lg:py-24 xl:py-28 border-b border-dashed border-zinc-800 relative bg-zinc-900/80 backdrop-blur-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
-        <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-fuchsia-400 mb-8 sm:mb-12 lg:mb-16 xl:mb-20 text-center lg:text-left" data-i18n="projectsTitle">Projets</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          <!-- Carte Projet 1 -->
-          <div
-            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
-            <div
-              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(80,255,200,0.08)_0%,transparent_70%)] pointer-events-none">
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-orbitron text-fuchsia-400 mb-8 sm:mb-12 lg:mb-16 xl:mb-20 text-center lg:text-left" data-i18n="projectsTitle">Projects</h2>
+        <div class="flex flex-col">
+          <!-- Project 01: Coinlect Academy -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
+            <img src="assets/projects/coinlect.jpg"
+              alt="Preview of the Coinlect Academy project" data-i18n-alt="projectCoinlectAlt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-emerald-500">01</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-emerald-400" data-i18n="projectCoinlectTitle">Coinlect Academy</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="projectCoinlectDesc">A learning space for web3 and blockchain education in Francophone Africa, powered by Coinlect.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">Next.js</span>
+                <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
+                <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">Vercel</span>
+              </div>
+              <a href="https://coinlect.org/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-bold font-jura text-emerald-400 hover:text-emerald-500 transition-colors">
+                <span data-i18n="viewProject">View project</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
             </div>
+          </article>
+
+          <!-- Project 01: Coinlect Academy -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
+            <img src="assets/projects/J26-Multiservices-hero.png"
+              alt="Preview of the Coinlect Academy project" data-i18n-alt="projectCoinlectAlt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-emerald-500">02</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-emerald-400" data-i18n="projectCoinlectTitle"><J26-Multiservices></J26-Multiservices></h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="projectCoinlectDesc">A travel and administration assistance agency.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">Next.js</span>
+                <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
+                <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">Vercel</span>
+              </div>
+              <a href="https://j26-multiservices.com/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-bold font-jura text-emerald-400 hover:text-emerald-500 transition-colors">
+                <span data-i18n="viewProject">View project</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 02: Pauvin Eats -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
+            <img src="assets/projects/image copy.png"
+              alt="Preview of the Pauvin Eats mobile app" data-i18n-alt="projectPauvinAlt"
+              width="800" height="450" loading="lazy" decoding="async"
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-amber-500">03</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-amber-400" data-i18n="projectPauvinTitle">Pauvin Eats</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="projectPauvinDesc">Food ordering and delivery mobile app for Katanga, DR Congo.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React Native</span>
+                <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Expo</span>
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">Delivery</span>
+              </div>
+              <!-- TODO(Pauvin Eats): no public link yet; replace this badge with a real link when available. -->
+              <span class="inline-flex min-h-11 items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Coming soon</span>
+            </div>
+          </article>
+
+          <!-- Project 03: Dashboard Analytics -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
             <img src="https://i.pinimg.com/1200x/6d/81/19/6d8119800984fb11d86584c2c826869e.jpg"
-              alt="Aperçu visuel du projet Dashboard Analytics" data-i18n-alt="project1Alt"
+              alt="Preview image for the Dashboard Analytics project" data-i18n-alt="project1Alt"
               width="800" height="450" loading="lazy" decoding="async"
-              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
-            <h3 class="font-orbitron text-base sm:text-lg text-emerald-400 mb-2" data-i18n="project1Title">Dashboard Analytics</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project1Desc">Tableau de bord interactif pour visualiser des données en temps réel, avec filtres avancés et animations.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">React</span>
-              <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">TailwindCSS</span>
-              <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">Chart.js</span>
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-emerald-500">04</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-emerald-400" data-i18n="project1Title">Dashboard Analytics</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="project1Desc">Interactive dashboard to visualize real-time data with advanced filters and animations.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">React</span>
+                <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">TailwindCSS</span>
+                <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">Chart.js</span>
+              </div>
+              <!-- TODO(Dashboard Analytics): no public link yet; replace this badge with a real link when available. -->
+              <span class="inline-flex min-h-11 items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Coming soon</span>
             </div>
-            <!-- TODO(project 1): no public link yet; replace this badge with a real link when available. -->
-            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
-          </div>
-          <!-- Carte Projet 2 -->
-          <div
-            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
-            <div
-              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
-            </div>
+          </article>
+
+          <!-- Project 04: Health Mobile App -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
             <img src="https://i.pinimg.com/1200x/71/bb/ad/71bbad33e6a71401ef017a89df42a46a.jpg"
-              alt="Aperçu visuel du projet App Mobile Santé" data-i18n-alt="project2Alt"
+              alt="Preview image for the Health Mobile App project" data-i18n-alt="project2Alt"
               width="800" height="450" loading="lazy" decoding="async"
-              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
-            <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project2Title">App Mobile Santé</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project2Desc">Application mobile pour le suivi de la santé, notifications personnalisées et synchronisation cloud.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React Native</span>
-              <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Expo</span>
-              <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Firebase</span>
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-amber-500">05</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-amber-400" data-i18n="project2Title">Health Mobile App</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="project2Desc">Mobile app for health tracking, personalized notifications and cloud sync.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React Native</span>
+                <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Expo</span>
+                <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Firebase</span>
+              </div>
+              <!-- TODO(Health Mobile App): no public link yet; replace this badge with a real link when available. -->
+              <span class="inline-flex min-h-11 items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Coming soon</span>
             </div>
-            <!-- TODO(project 2): no public link yet; replace this badge with a real link when available. -->
-            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
-          </div>
-          <!-- Carte Projet 3 -->
-          <div
-            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
-            <div
-              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
-            </div>
+          </article>
+
+          <!-- Project 05: Debora Kayembe Portfolio -->
+          <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
             <img src="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_800,h_450,c_fill/v1748953721/drdeborakayembe_wmx5eu.png"
-              alt="Aperçu du portfolio de Debora Kayembe" data-i18n-alt="project3Alt"
+              alt="Preview of the Debora Kayembe portfolio website" data-i18n-alt="project3Alt"
               width="800" height="450" loading="lazy" decoding="async"
-              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
-            <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project3Title">Portfolio website</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project3Desc">Portfolio personnel présentant le parcours et les réalisations de Debora Kayembe, avocate des droits humains, linguiste et militante politique, née au Congo.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-blue-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React</span>
-              <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
-              <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Netlify</span>
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-sky-500">06</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-sky-400" data-i18n="project3Title">Debora Kayembe Portfolio</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="project3Desc">Personal portfolio showcasing the journey and achievements of Debora Kayembe, a Congolese-born human rights lawyer, linguist, and political activist.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-blue-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React</span>
+                <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
+                <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Netlify</span>
+              </div>
+              <a href="https://deborakayembe.netlify.app/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center gap-2 text-sm font-bold font-jura text-sky-400 hover:text-sky-500 transition-colors">
+                <span data-i18n="viewProject">View project</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
             </div>
-            <a href="https://deborakayembe.netlify.app/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
-          </div>
-          <!-- Carte Projet 4 -->
-          <div
-            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700">
-            <div
-              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(255,180,80,0.08)_0%,transparent_70%)] pointer-events-none">
-            </div>
+          </article>
+
+          <!-- Project 06: Mobile Services -->
+          <!-- <article class="project-row grid gap-5 border-t border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
             <img src="https://res.cloudinary.com/drsd8adkq/image/upload/f_auto,q_auto,w_800,h_450,c_fill/v1756491558/mobileservices_rful0y.png"
-              alt="Aperçu du site Mobile Services" data-i18n-alt="project4Alt"
+              alt="Preview of the Mobile Services website" data-i18n-alt="project4Alt"
               width="800" height="450" loading="lazy" decoding="async"
-              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
-            <h3 class="font-orbitron text-base sm:text-lg text-amber-400 mb-2" data-i18n="project4Title">Mobile Services</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project4Desc">Site web moderne et responsive pour un service de réparation téléphonique.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-amber-700/30 text-amber-300 px-2 py-1 rounded text-xs font-jura">React</span>
-              <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
-              <span class="bg-zinc-700/30 text-zinc-300 px-2 py-1 rounded text-xs font-jura">Netlify</span>
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-sky-500">07</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-sky-400" data-i18n="project4Title">Mobile Services</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="project4Desc">Modern responsive website for a phone repair service.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-sky-700/30 text-sky-300 px-2 py-1 rounded text-xs font-jura">React</span>
+                <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">Tailwind CSS</span>
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">SEO</span>
+              </div> -->
+              <!-- TODO(Mobile Services): no public link yet; replace this badge with a real link when available. -->
+              <!-- <span class="inline-flex min-h-11 items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Coming soon</span>
             </div>
-            <a href="https://mobileservices.netlify.app/" target="_blank" rel="noopener noreferrer"
-              class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-amber-600/20 text-amber-300 rounded font-bold font-jura hover:bg-amber-600/40 transition" data-i18n="viewProject">Voir le projet</a>
-          </div>
-          
-          <!-- Carte Projet 5 -->
-          <div
-            class="project-card group bg-zinc-800/60 rounded-2xl p-4 sm:p-6 shadow-xl relative overflow-hidden border border-zinc-700 md:col-span-2">
-            <div
-              class="project-glow absolute inset-0 bg-[radial-gradient(circle,rgba(180,80,255,0.08)_0%,transparent_70%)] pointer-events-none">
-            </div>
+          </article> -->
+
+          <!-- Project 07: Freelance Platform -->
+          <article class="project-row grid gap-5 border-t border-b border-dashed border-zinc-800 py-8 sm:gap-8 sm:py-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start">
             <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&h=450&q=80"
-              alt="Aperçu visuel de la Plateforme Freelance" data-i18n-alt="project5Alt"
+              alt="Preview image for the Freelance Platform project" data-i18n-alt="project5Alt"
               width="800" height="450" loading="lazy" decoding="async"
-              class="w-full h-32 sm:h-40 object-cover rounded-xl mb-4 border border-zinc-700" />
-            <h3 class="font-orbitron text-base sm:text-lg text-fuchsia-400 mb-2" data-i18n="project5Title">Plateforme Freelance</h3>
-            <p class="text-zinc-400 mb-4 text-sm sm:text-base" data-i18n="project5Desc">Plateforme web pour mettre en relation freelances et clients, gestion de profils, messagerie et paiements sécurisés.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">React</span>
-              <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">AdonisJS</span>
-              <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">PostgreSQL</span>
+              class="w-full h-44 sm:h-52 md:h-56 object-cover rounded-lg border border-zinc-800" />
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                <span class="font-jura text-xs tracking-[0.25em] text-fuchsia-500">07</span>
+                <h3 class="font-orbitron text-lg sm:text-xl text-fuchsia-400" data-i18n="project5Title">Freelance Platform</h3>
+              </div>
+              <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-4" data-i18n="project5Desc">Web platform connecting freelancers and clients, with profile management, messaging and secure payments.</p>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="bg-fuchsia-700/30 text-fuchsia-300 px-2 py-1 rounded text-xs font-jura">React</span>
+                <span class="bg-indigo-700/30 text-indigo-300 px-2 py-1 rounded text-xs font-jura">AdonisJS</span>
+                <span class="bg-emerald-700/30 text-emerald-300 px-2 py-1 rounded text-xs font-jura">PostgreSQL</span>
+              </div>
+              <!-- TODO(Freelance Platform): no public link yet; replace this badge with a real link when available. -->
+              <span class="inline-flex min-h-11 items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Coming soon</span>
             </div>
-            <!-- TODO(project 5): no public link yet; replace this badge with a real link when available. -->
-            <span class="inline-flex min-h-11 w-full sm:w-auto items-center justify-center px-4 py-2 bg-zinc-700/30 text-zinc-400 rounded font-bold font-jura border border-dashed border-zinc-700" data-i18n="comingSoon">Bientôt disponible</span>
-          </div>
+          </article>
         </div>
       </div>
     </section>
