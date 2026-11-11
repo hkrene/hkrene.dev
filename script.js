@@ -1,7 +1,7 @@
 // ——— i18n: English / French ———
 const LANG_KEY = 'portfolio-lang';
 const THEME_KEY = 'portfolio-theme';
-const DEFAULT_LANG = 'fr';
+const DEFAULT_LANG = 'en';
 let currentTheme = 'dark';
 
 const CV_FILES = {
@@ -20,7 +20,7 @@ const translations = {
     navServices: 'Services',
     navContact: 'Contact',
 
-    heroTitle: `Bonjour ! Je suis <span class="text-emerald-500">Rene</span><br /> Développeur <span class="text-amber-500">Fullstack</span> passionné`,
+    heroTitle: `Bonjour ! Je suis <span class="text-emerald-500">Hkrene</span><br /> Développeur <span class="text-amber-500">Fullstack</span> passionné`,
     heroIntro: 'Je conçois et développe des applications web & mobiles modernes en utilisant React, React Native, AdonisJS et TailwindCSS. Disponible pour missions freelance ou collaborations techniques.',
     heroGithub: 'Mon GitHub',
     heroContact: 'Me contacter',
@@ -123,7 +123,7 @@ const translations = {
     navServices: 'Services',
     navContact: 'Contact',
 
-    heroTitle: `Hi! I'm <span class="text-emerald-500">Rene</span><br /> Passionate <span class="text-amber-500">Fullstack</span> Developer`,
+    heroTitle: `Hi! I'm <span class="text-emerald-500">Hkrene</span><br /> Passionate <span class="text-amber-500">Fullstack</span> Developer`,
     heroIntro: 'I design and build modern web & mobile applications using React, React Native, AdonisJS and TailwindCSS. Available for freelance work or technical collaborations.',
     heroGithub: 'My GitHub',
     heroContact: 'Contact me',
@@ -342,30 +342,30 @@ const experiences = [
     tags: ['React', 'Tailwind CSS', 'Netlify'],
     links: [
       {
-        url: 'https://deborakayembe.netlify.app/',
-        fr: 'Voir le portfolio Debora Kayembe',
-        en: 'View Debora Kayembe portfolio',
+        url: 'https://coinlect.org/',
+        fr: 'Voir Coinlect Academy',
+        en: 'View Coinlect Academy',
       },
       {
-        url: 'https://mobileservices.netlify.app/',
-        fr: 'Voir Mobile Services',
-        en: 'View Mobile Services',
+        url: 'https://j26-multiservices.com/',
+        fr: 'Voir J26-Multiservices',
+        en: 'View J26-Multiservices',
       },
     ],
     fr: {
       title: 'Développeur web fullstack',
       org: 'Projets freelance',
       bullets: [
-        'Portfolio de Debora Kayembe : site React/Tailwind déployé sur Netlify.',
-        'Mobile Services : site vitrine responsive pour un service de réparation de téléphones.',
+        'Initiative d\'éducation blockchain et web3 pour l\'Afrique francophone, avec des contenus et formations en français..',
+        'A travel and administration assistance agency.',
       ],
     },
     en: {
       title: 'Fullstack web developer',
       org: 'Freelance projects',
       bullets: [
-        'Debora Kayembe portfolio: React/Tailwind site deployed on Netlify.',
-        'Mobile Services: responsive landing site for a phone repair business.',
+        'Coinlect Academy: blockchain and web3 education initiative for French-speaking Africa.',
+        'A travel and administration assistance agency.',
       ],
     },
   },

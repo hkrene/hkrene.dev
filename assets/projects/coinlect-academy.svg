@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Coinlect Academy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18181b"/>
+      <stop offset="1" stop-color="#0f2b24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#34d399" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#3f3f46" stroke-width="1" opacity=".4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <g transform="translate(580 90)" fill="none" stroke="#34d399" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+    <path d="M0 40c30-18 60-18 90 0v90c-30-18-60-18-90 0z"/>
+    <path d="M90 40c30-18 60-18 90 0v90c-30-18-60-18-90 0z"/>
+    <path d="M45 62v46M135 62v46" opacity=".55"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="188" fill="#34d399" font-size="16" font-weight="700" letter-spacing="6">COINLECT</text>
+    <text x="72" y="258" fill="#f4f4f5" font-size="54" font-weight="700">Academy</text>
+    <text x="72" y="302" fill="#a1a1aa" font-size="17" letter-spacing="3">WEB3 · BLOCKCHAIN · EDUCATION</text>
+    <text x="72" y="378" fill="#6ee7b7" font-size="15" letter-spacing="2">FRANCOPHONE AFRICA</text>
+  </g>
+</svg>
