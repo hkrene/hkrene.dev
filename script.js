@@ -32,7 +32,7 @@ const translations = {
     themeToDark: 'Activer le thème sombre',
 
     aboutTitle: 'À propos de moi',
-    aboutImageAlt: 'Portrait de Hirwa René',
+    aboutImageAlt: 'Hirwa René',
     aboutContent: `Passionné par la tech et l'innovation, je conçois des applications web & mobiles modernes, performantes et accessibles avec React, React Native, Next.js, AdonisJS et Tailwind CSS. J'aime transformer des idées en interfaces claires, du site vitrine à l'application mobile.<br /> <span class="text-amber-500">Basé en Afrique, ouvert à l'international.</span><br /> Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Giggle Academy</a>.`,
 
     impactTitle: 'Au-delà du code',
@@ -100,9 +100,9 @@ const translations = {
     project4Title: 'Mobile Services',
     project4Desc: 'Site web moderne et responsive pour un service de réparation téléphonique.',
     project4Alt: 'Aperçu du site Mobile Services',
-    project5Title: 'Plateforme Freelance',
-    project5Desc: 'Plateforme web pour mettre en relation freelances et clients, gestion de profils, messagerie et paiements sécurisés.',
-    project5Alt: 'Aperçu visuel de la Plateforme Freelance',
+    project5Title: 'Berakah Business',
+    project5Desc: "Site web de l'entreprise Berakah Business.",
+    project5Alt: 'Berakah Business',
 
     servicesTitle: 'Services',
     service1Title: 'Développement Web',
@@ -112,7 +112,8 @@ const translations = {
     service3Title: 'Conseil & Formation',
     service3Desc: 'Accompagnement technique, audit, formation sur les technologies modernes, ateliers personnalisés.',
 
-    testimonialsTitle: 'Témoignages',
+    partnersTitle: 'Partenaires',
+    partnersIntro: "Entreprises et équipes avec lesquelles j'ai collaboré.",
     contactTitle: 'Contact',
     contactName: 'Nom',
     contactEmail: 'Email',
@@ -145,7 +146,7 @@ const translations = {
     themeToDark: 'Switch to dark theme',
 
     aboutTitle: 'About me',
-    aboutImageAlt: 'Portrait of Hirwa René',
+    aboutImageAlt: 'Hirwa Rene',
     aboutContent: `Passionate about tech and innovation, I design modern, performant and accessible web & mobile applications with React, React Native, Next.js, AdonisJS and Tailwind CSS. I enjoy turning ideas into clear interfaces, from landing pages to mobile apps.<br /> <span class="text-amber-500">Based in Africa, open to international work.</span><br /> I'm also involved in web3 and blockchain education in Francophone Africa through <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, which I founded, and I contribute to children's learning with <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Giggle Academy</a>.`,
 
     impactTitle: 'Beyond code',
@@ -213,9 +214,9 @@ const translations = {
     project4Title: 'Mobile Services',
     project4Desc: 'Modern responsive website for a phone repair service.',
     project4Alt: 'Preview of the Mobile Services website',
-    project5Title: 'Freelance Platform',
-    project5Desc: 'Web platform connecting freelancers and clients, with profile management, messaging and secure payments.',
-    project5Alt: 'Preview image for the Freelance Platform project',
+    project5Title: 'Berakah Business',
+    project5Desc: 'Website for Berakah Business.',
+    project5Alt: 'Berakah Business',
 
     servicesTitle: 'Services',
     service1Title: 'Web Development',
@@ -225,7 +226,8 @@ const translations = {
     service3Title: 'Consulting & Training',
     service3Desc: 'Technical support, audits, training on modern technologies, custom workshops.',
 
-    testimonialsTitle: 'Testimonials',
+    partnersTitle: 'Partners',
+    partnersIntro: 'Companies and teams I have worked with.',
     contactTitle: 'Contact',
     contactName: 'Name',
     contactEmail: 'Email',
