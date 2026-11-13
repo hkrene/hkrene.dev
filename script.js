@@ -102,7 +102,7 @@ const translations = {
     project4Alt: 'Aperçu du site Mobile Services',
     project5Title: 'Berakah Business',
     project5Desc: "Site web de l'entreprise Berakah Business.",
-    project5Alt: 'Berakah Business',
+    project5Alt: 'Aperçu du projet Berakah Business',
 
     servicesTitle: 'Services',
     service1Title: 'Développement Web',
@@ -216,7 +216,7 @@ const translations = {
     project4Alt: 'Preview of the Mobile Services website',
     project5Title: 'Berakah Business',
     project5Desc: 'Website for Berakah Business.',
-    project5Alt: 'Berakah Business',
+    project5Alt: 'Berakah Business project preview',
 
     servicesTitle: 'Services',
     service1Title: 'Web Development',
