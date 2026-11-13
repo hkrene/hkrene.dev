@@ -1,8 +1,8 @@
 # CV files
 
-Place the real PDFs here with these exact names:
+The site links to these PDFs:
 
-- `Hirwa-Rene-CV-FR.pdf`
-- `Hirwa-Rene-CV-EN.pdf`
+- `CV_HirwaRene_General_FR.pdf`
+- `CV_HirwaRene_General_EN.pdf`
 
 Keep each file under ~500 KB.

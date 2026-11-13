@@ -5,8 +5,8 @@ const DEFAULT_LANG = 'en';
 let currentTheme = 'dark';
 
 const CV_FILES = {
-  fr: { href: 'assets/cv/Hirwa-Rene-CV-FR.pdf', name: 'Hirwa-Rene-CV-FR.pdf' },
-  en: { href: 'assets/cv/Hirwa-Rene-CV-EN.pdf', name: 'Hirwa-Rene-CV-EN.pdf' },
+  fr: { href: 'assets/cv/CV_HirwaRene_General_FR.pdf', name: 'CV_HirwaRene_General_FR.pdf' },
+  en: { href: 'assets/cv/CV_HirwaRene_General_EN.pdf', name: 'CV_HirwaRene_General_EN.pdf' },
 };
 
 const translations = {
@@ -21,7 +21,7 @@ const translations = {
     navContact: 'Contact',
 
     heroTitle: `Bonjour ! Je suis <span class="text-emerald-500">Hkrene</span><br /> Développeur <span class="text-amber-500">Fullstack</span> passionné`,
-    heroIntro: 'Je conçois et développe des applications web & mobiles modernes en utilisant React, React Native, AdonisJS et TailwindCSS. Disponible pour missions freelance ou collaborations techniques.',
+    heroIntro: 'Je conçois et développe des applications web & mobiles modernes en utilisant React, React Native, AdonisJS et TailwindCSS. Disponible pour vos projets, freelance ou collaborations techniques.',
     heroGithub: 'Mon GitHub',
     heroContact: 'Me contacter',
     cvDownload: 'Télécharger mon CV',
@@ -33,7 +33,7 @@ const translations = {
 
     aboutTitle: 'À propos de moi',
     aboutImageAlt: 'Portrait de Hirwa René',
-    aboutContent: `Passionné par la tech et l'innovation, je conçois des applications web & mobiles modernes, performantes et accessibles avec React, React Native, Next.js, AdonisJS et Tailwind CSS. J'aime transformer des idées en interfaces claires, du site vitrine à l'application mobile.<br /> <span class="text-amber-500">Basé en Afrique, ouvert à l'international.</span><br /> Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec Giggle Academy.`,
+    aboutContent: `Passionné par la tech et l'innovation, je conçois des applications web & mobiles modernes, performantes et accessibles avec React, React Native, Next.js, AdonisJS et Tailwind CSS. J'aime transformer des idées en interfaces claires, du site vitrine à l'application mobile.<br /> <span class="text-amber-500">Basé en Afrique, ouvert à l'international.</span><br /> Je m'investis aussi dans l'éducation web3 et blockchain en Afrique francophone via <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, dont je suis le fondateur, et je contribue à l'apprentissage des enfants avec <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Giggle Academy</a>.`,
 
     impactTitle: 'Au-delà du code',
     impactIntro: "Le code n'est qu'un outil. Ce qui me motive, c'est de rendre la tech accessible, de l'éducation web3 en Afrique francophone à l'apprentissage des enfants.",
@@ -50,6 +50,7 @@ const translations = {
     impactGiggleTag1: 'Éducation',
     impactGiggleTag2: 'Enfants',
     impactGiggleTag3: 'Apprentissage',
+    impactGiggleLink: 'Visiter le site',
     impactSeeExperience: 'Voir mon expérience',
 
     experienceTitle: 'Expérience',
@@ -78,13 +79,22 @@ const translations = {
 
     skillsTitle: 'Compétences',
     projectsTitle: 'Projets',
+    projectCoinlectTitle: 'Coinlect Academy',
+    projectCoinlectDesc: "Un espace d'apprentissage pour l'éducation web3 et blockchain en Afrique francophone, propulsé par Coinlect.",
+    projectCoinlectAlt: 'Aperçu du projet Coinlect Academy',
+    projectPauvinTitle: 'Pauvin Eats',
+    projectPauvinDesc: 'Application mobile de commande et de livraison de repas pour le Katanga, en RDC.',
+    projectPauvinAlt: "Aperçu de l'application mobile Pauvin Eats",
+    projectJ26Title: 'J26 Multiservices',
+    projectJ26Desc: "Agence d'assistance aux voyages et aux démarches administratives.",
+    projectJ26Alt: 'Aperçu du site J26 Multiservices',
     project1Title: 'Dashboard Analytics',
     project1Desc: 'Tableau de bord interactif pour visualiser des données en temps réel, avec filtres avancés et animations.',
     project1Alt: 'Aperçu visuel du projet Dashboard Analytics',
     project2Title: 'App Mobile Santé',
     project2Desc: 'Application mobile pour le suivi de la santé, notifications personnalisées et synchronisation cloud.',
     project2Alt: 'Aperçu visuel du projet App Mobile Santé',
-    project3Title: 'Portfolio website',
+    project3Title: 'Portfolio Debora Kayembe',
     project3Desc: 'Portfolio personnel présentant le parcours et les réalisations de Debora Kayembe, avocate des droits humains, linguiste et militante politique, née au Congo.',
     project3Alt: 'Aperçu du portfolio de Debora Kayembe',
     project4Title: 'Mobile Services',
@@ -136,7 +146,7 @@ const translations = {
 
     aboutTitle: 'About me',
     aboutImageAlt: 'Portrait of Hirwa René',
-    aboutContent: `Passionate about tech and innovation, I design modern, performant and accessible web & mobile applications with React, React Native, Next.js, AdonisJS and Tailwind CSS. I enjoy turning ideas into clear interfaces, from landing pages to mobile apps.<br /> <span class="text-amber-500">Based in Africa, open to international work.</span><br /> I'm also involved in web3 and blockchain education in Francophone Africa through <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, which I founded, and I contribute to children's learning with Giggle Academy.`,
+    aboutContent: `Passionate about tech and innovation, I design modern, performant and accessible web & mobile applications with React, React Native, Next.js, AdonisJS and Tailwind CSS. I enjoy turning ideas into clear interfaces, from landing pages to mobile apps.<br /> <span class="text-amber-500">Based in Africa, open to international work.</span><br /> I'm also involved in web3 and blockchain education in Francophone Africa through <a href="https://coinlect.org" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Coinlect</a>, which I founded, and I contribute to children's learning with <a href="https://giggleacademy.com" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline">Giggle Academy</a>.`,
 
     impactTitle: 'Beyond code',
     impactIntro: "Code is just a tool. What drives me is making tech accessible, from web3 education in French-speaking Africa to children's learning.",
@@ -153,6 +163,7 @@ const translations = {
     impactGiggleTag1: 'Education',
     impactGiggleTag2: 'Children',
     impactGiggleTag3: 'Learning',
+    impactGiggleLink: 'Visit the site',
     impactSeeExperience: 'See my experience',
 
     experienceTitle: 'Experience',
@@ -181,13 +192,22 @@ const translations = {
 
     skillsTitle: 'Skills',
     projectsTitle: 'Projects',
+    projectCoinlectTitle: 'Coinlect Academy',
+    projectCoinlectDesc: 'A learning space for web3 and blockchain education in Francophone Africa, powered by Coinlect.',
+    projectCoinlectAlt: 'Preview of the Coinlect Academy project',
+    projectPauvinTitle: 'Pauvin Eats',
+    projectPauvinDesc: 'Food ordering and delivery mobile app for Katanga, DR Congo.',
+    projectPauvinAlt: 'Preview of the Pauvin Eats mobile app',
+    projectJ26Title: 'J26 Multiservices',
+    projectJ26Desc: 'A travel and administrative assistance agency.',
+    projectJ26Alt: 'Preview of the J26 Multiservices website',
     project1Title: 'Dashboard Analytics',
     project1Desc: 'Interactive dashboard to visualize real-time data with advanced filters and animations.',
     project1Alt: 'Preview image for the Dashboard Analytics project',
     project2Title: 'Health Mobile App',
     project2Desc: 'Mobile app for health tracking, personalized notifications and cloud sync.',
     project2Alt: 'Preview image for the Health Mobile App project',
-    project3Title: 'Portfolio website',
+    project3Title: 'Debora Kayembe Portfolio',
     project3Desc: 'Personal portfolio showcasing the journey and achievements of Debora Kayembe, a Congolese-born human rights lawyer, linguist, and political activist.',
     project3Alt: 'Preview of the Debora Kayembe portfolio website',
     project4Title: 'Mobile Services',
